@@ -316,13 +316,17 @@ them:
 | 010-01 | `user-group-mgmt-playground` | Groups `dev`, `op`, `web`; `user1` (own primary group, in `web`, marker file `ORIGINAL-HOME-MARKER.txt`); `/root/dangerous.sh`; no `/home/accounts` |
 | 010-02 | `group-lifecycle-playground` | `marta` (in `staff`, `projectx`), `cilla` (in `staff`, `legacy-ops`); `legacy-ops` GID `4200` with `/srv/legacy-ops`; unused `temp-audit` GID `4300`; GID `5000` free |
 | 010-03 | `account-lifecycle-playground` | `contractor3` (password and SSH key, private key at `/root/contractor3_key`); `contractor1` with a file at `/var/backups/contractor1/dump.sql`; `sshd` running |
+| 010-04 | `sudoers-playground` | `anna` and `ben` in group `webops`; `cleo` outside it; `/etc/sudoers.d/old-ops.bak` (skipped because of the dot); `ssh` service |
 | 020-01 | `posix-acl-playground` | `/srv/projects/orion` owned by `team-lead:orion-team`, mode `750`; `contractor-jane` and `auditor-tom` outside the group |
 | 020-02 | `pam-limits-playground` | `jackie` (password `brown`, `ulimit -Su 150` in `~/.bashrc`), unit `jackie-sleeper`; group `operators` (`ops-anna`, `ops-ben`, `ops-carl`) |
+| 020-03 | `systemd-limits-playground` | `ledger-sync.service` (runs `sleep infinity`, no limits); user `dana` (UID `2010`) |
+| 020-04 | `acl-backup-playground` | `/srv/data/ledger` with ACL entries for `auditor-ivy`, `temp-vendor` and `ledger-clerk`; `/root/strip-acls.sh` |
 | 030-01 | `env-profiles-playground` | Users `candidate` and `otheruser`; cron job `/etc/cron.d/env-probe`; `env-probe.service` |
 | 030-02 | `safe-path-playground` | `candidate` with `/home/candidate/work/helper-tool` |
 | 040-01 | `ldap-server-tls-playground` | `slapd` with package defaults on port `389`; certificate and key in `/etc/ldap/certs/` (`ldap-server.crt`, `ldap-server.key`) |
 | 040-02 | `ldap-populate-playground` | A TLS-enabled, empty `dc=example,dc=com`; admin `cn=admin,dc=example,dc=com`, password `LdapRoot!2024` |
 | 040-03 | `sssd-client-playground` | The populated directory (`developers` GID `5000`, `lfcsuser` UID `10001`, password `LfcsLdap!2024`); `sssd` packages installed, not configured |
+| 040-04 | `mkhomedir-playground` | The populated directory with users `lfcsuser` and `newcomer` (UID `10002`); `sssd` configured and running; no homes; `pam_mkhomedir` off |
 
 | Lab | What the bootstrap sets up |
 | --- | --- |
@@ -330,8 +334,11 @@ them:
 | lab-012 | `marta` and `cilla` with primary group `staff`; `legacy-ops` (GID `4200`) with member `opadmin`; unused `temp-audit` |
 | lab-013 | `contractor3` (active) and `contractor1` (offboarded, with a home marker file) |
 | lab-010 | `analyst9`, `legacy-billing` (GID `7000`, member `billingclerk`), `temp-scratch`, `/root/rotate-logs.sh`, `audit2`, `shortterm3`, `leaver5` |
+| lab-014 | `anna` and `ben` in `webops`, `cleo` outside it, `ssh` service; no drop-in yet |
 | lab-021 | `orion-team`, owner `team-lead`, `/srv/projects/orion`, `contractor-jane`, `auditor-tom` |
 | lab-022 | `jackie` (password `brown`) with a soft `ulimit -Sp` line in `~/.bashrc`; group `operators` |
+| lab-023 | `ledger-sync.service` with no limits; user `dana` (UID `2010`) |
+| lab-024 | `/srv/data/ledger` with ACL entries and `/root/strip-acls.sh` |
 | lab-020 | `atlas-team`, `lead-dev`, `/srv/data/atlas`, `vendor-lee`, `qa-nina`; `derek` with a `~/.bashrc` limit line; group `supportstaff` |
 | lab-031 | `candidate` (password `password123`) with a clean dotfile baseline |
 | lab-032 | `candidate` with a `~/work` scripts directory |
@@ -339,6 +346,7 @@ them:
 | lab-041 | `slapd`, `ldap-utils`, `openssl`, and a self-signed certificate to wire in |
 | lab-042 | A TLS-enabled, empty `dc=example,dc=com` (admin password `LdapRoot!2024`) |
 | lab-043 | The populated directory and the `sssd` packages, not configured |
+| lab-044 | The populated directory, a wired `sssd` client, user `newcomer`, no homes, `pam_mkhomedir` off |
 | lab-040 | All packages and a certificate; the whole server, directory and client wiring is the task |
 
 Course pages may use small made-up examples to show an idea. When a page
@@ -382,8 +390,8 @@ shows a playground's or lab's own names, they must match the tables above.
 | Section overview and its modules | `sections/section-0N0/README.md` |
 | Module reading: landing page, deep-dive parts, wrap-up | `sections/section-0N0/module-0M/course.md`, `course-0N-*.md` |
 | Ungraded sandbox for a module | `sections/section-0N0/module-0M/playground/` (`docs/overview.md` says what is in the box, `bootstrap/prepare.sh` sets it up) |
-| Section knowledge check (multiple choice) | `sections/section-0N0/quiz.md` |
-| Final domain quiz | `sections/final-domain-quiz.md` |
+| Section knowledge check (multiple choice) | `sections/section-0N0/quiz.yaml` |
+| Final domain quiz | `sections/final-domain-quiz.yaml` |
 | Graded labs, all in one folder: module labs `lab-0NM` (section `0N0`, module `M`) and section capstones `lab-0N0` | `labs/lab-0NN/` |
 
 A lab folder holds:
@@ -460,16 +468,17 @@ this order:
   `account-expiry`, `account-lock`, `shadow`
 - Privilege: `sudoers`, `sudoers-d`, `visudo`, `nopasswd`
 - ACLs: `setfacl`, `getfacl`, `named-entries`, `acl-mask`, `default-acl`,
-  `recursive`
+  `recursive`, `acl-backup`
 - Limits: `pam`, `pam-limits`, `limits-conf`, `limits-d`, `nproc`,
-  `maxlogins`, `ulimit`, `hard-limit`
+  `maxlogins`, `ulimit`, `hard-limit`, `systemd-limits`, `drop-in`, `tasks-max`
 - Environment: `environment-variables`, `etc-environment`, `profile-d`,
   `bash-profile`, `bashrc`, `login-shell-startup`, `path`,
   `command-shadowing`
 - LDAP: `slapd`, `cn-config`, `ldif`, `ldapadd`, `ldapsearch`,
   `ldapwhoami`, `posix-account`, `posix-group`, `starttls`, `ldaps`,
   `tls-certificates`
-- Client: `sssd`, `nsswitch`, `nss`, `local-accounts-intact`
+- Client: `sssd`, `nsswitch`, `nss`, `local-accounts-intact`, `mkhomedir`,
+  `skel`
 
 ### Running things
 

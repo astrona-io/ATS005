@@ -160,8 +160,41 @@ modules:
         title: "Wrap-Up: Mission Debrief"
         path: sections/section-010/module-03/course-05-wrap-up.md
       - type: reading
+        title: "Sudoers Drop-ins, Aliases & Group Rules"
+        path: sections/section-010/module-04/course.md
+      - type: reading
+        title: "Drop-in Files And visudo"
+        path: sections/section-010/module-04/course-01-drop-in-files-and-visudo.md
+      - type: reading
+        title: "Aliases And Group Rules"
+        path: sections/section-010/module-04/course-02-aliases-and-group-rules.md
+      - type: reading
+        title: "Question"
+        path: labs/lab-014/docs/question.md
+      - type: lab
+        title: "Group Sudo Rules With Aliases Lab"
+        path: labs/lab-014
+        difficulty: intermediate
+        estimated_duration: 20m
+        topic: sudo
+        task_kind: build
+        tags: [sudoers, sudoers-d, visudo, nopasswd]
+        learning_goals:
+          - Write a sudoers drop-in with a command alias and a group rule that needs no password
+          - Give a second user one command that still asks for a password
+          - Prove the file is safe with visudo -c and sudo -l
+        resources:
+          - name: "sudoers manual page (Ubuntu 24.04)"
+            url: https://manpages.ubuntu.com/manpages/noble/man5/sudoers.5.html
+          - name: "visudo manual page (Ubuntu 24.04)"
+            url: https://manpages.ubuntu.com/manpages/noble/man8/visudo.8.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-010/module-04/course-03-wrap-up.md
+      - type: quiz
         title: "Section 010 Knowledge Check: Local Account & Group Lifecycle"
-        path: sections/section-010/quiz.md
+        path: sections/section-010/quiz.yaml
+        pass_score: 70
       - type: reading
         title: "Question"
         path: labs/lab-010/docs/question.md
@@ -273,8 +306,73 @@ modules:
         title: "Wrap-Up: Mission Debrief"
         path: sections/section-020/module-02/course-04-wrap-up.md
       - type: reading
+        title: "Resource Limits For Services And Users With systemd"
+        path: sections/section-020/module-03/course.md
+      - type: reading
+        title: "Limits For A Service"
+        path: sections/section-020/module-03/course-01-limits-for-a-service.md
+      - type: reading
+        title: "Limits For A User Slice"
+        path: sections/section-020/module-03/course-02-limits-for-a-user-slice.md
+      - type: reading
+        title: "Question"
+        path: labs/lab-023/docs/question.md
+      - type: lab
+        title: "systemd Service And User Limits Lab"
+        path: labs/lab-023
+        difficulty: intermediate
+        estimated_duration: 20m
+        topic: resource-limits
+        task_kind: build
+        tags: [systemd-limits, drop-in, tasks-max, hard-limit]
+        learning_goals:
+          - Raise the open-file limit of a running service and prove the process carries it
+          - Cap one user's whole slice with a setting that survives a reload
+          - Explain why limits.conf does not reach services
+        resources:
+          - name: "systemd.exec manual page (Ubuntu 24.04)"
+            url: https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html
+          - name: "systemd.resource-control manual page (Ubuntu 24.04)"
+            url: https://manpages.ubuntu.com/manpages/noble/man5/systemd.resource-control.5.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-020/module-03/course-03-wrap-up.md
+      - type: reading
+        title: "ACLs On Whole Trees: Recursion, Backup And Restore"
+        path: sections/section-020/module-04/course.md
+      - type: reading
+        title: "ACLs On A Whole Tree"
+        path: sections/section-020/module-04/course-01-acls-on-a-whole-tree.md
+      - type: reading
+        title: "Backup And Restore"
+        path: sections/section-020/module-04/course-02-backup-and-restore.md
+      - type: reading
+        title: "Question"
+        path: labs/lab-024/docs/question.md
+      - type: lab
+        title: "ACL Tree Backup And Restore Lab"
+        path: labs/lab-024
+        difficulty: intermediate
+        estimated_duration: 20m
+        topic: acl
+        task_kind: build
+        tags: [setfacl, getfacl, recursive, named-entries, default-acl, acl-backup]
+        learning_goals:
+          - Save the ACLs of a whole tree to a file before a risky change
+          - Restore every entry, owner and group after a cleanup accident
+          - Remove one user from a whole tree
+        resources:
+          - name: "setfacl manual page (Ubuntu 24.04)"
+            url: https://manpages.ubuntu.com/manpages/noble/man1/setfacl.1.html
+          - name: "getfacl manual page (Ubuntu 24.04)"
+            url: https://manpages.ubuntu.com/manpages/noble/man1/getfacl.1.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-020/module-04/course-03-wrap-up.md
+      - type: quiz
         title: "Section 020 Knowledge Check: Access Control & Resource Limits"
-        path: sections/section-020/quiz.md
+        path: sections/section-020/quiz.yaml
+        pass_score: 70
       - type: reading
         title: "Question"
         path: labs/lab-020/docs/question.md
@@ -315,6 +413,15 @@ modules:
         title: "System-Wide & Personal Environment Profiles"
         path: sections/section-030/module-01/course.md
       - type: reading
+        title: "The Ship-Wide Notice Board"
+        path: sections/section-030/module-01/course-01-the-ship-wide-notice-board.md
+      - type: reading
+        title: "Login Scripts In /etc/profile.d"
+        path: sections/section-030/module-01/course-02-login-scripts-in-profile-d.md
+      - type: reading
+        title: "Login Shells, Non-Login Shells And Personal Variables"
+        path: sections/section-030/module-01/course-03-login-and-non-login-shells.md
+      - type: reading
         title: "Question"
         path: labs/lab-031/docs/question.md
       - type: lab
@@ -336,8 +443,23 @@ modules:
           - name: "Bash Reference Manual: Bash Startup Files"
             url: https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html
       - type: reading
+        title: "The Sessions That See None Of This"
+        path: sections/section-030/module-01/course-04-cron-and-systemd.md
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-030/module-01/course-05-wrap-up.md
+      - type: reading
         title: "Extending PATH Safely"
         path: sections/section-030/module-02/course.md
+      - type: reading
+        title: "How The Shell Finds A Command"
+        path: sections/section-030/module-02/course-01-how-the-shell-finds-a-command.md
+      - type: reading
+        title: "Appending And Saving PATH"
+        path: sections/section-030/module-02/course-02-appending-and-saving-path.md
+      - type: reading
+        title: "The Command-Location Cache"
+        path: sections/section-030/module-02/course-03-the-command-location-cache.md
       - type: reading
         title: "Question"
         path: labs/lab-032/docs/question.md
@@ -358,8 +480,12 @@ modules:
           - name: "bash manual page (Ubuntu 24.04)"
             url: https://manpages.ubuntu.com/manpages/noble/man1/bash.1.html
       - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-030/module-02/course-04-wrap-up.md
+      - type: quiz
         title: "Section 030 Knowledge Check: Shell Environment & PATH"
-        path: sections/section-030/quiz.md
+        path: sections/section-030/quiz.yaml
+        pass_score: 70
       - type: reading
         title: "Question"
         path: labs/lab-030/docs/question.md
@@ -397,6 +523,18 @@ modules:
         title: "LDAP Server Installation & TLS"
         path: sections/section-040/module-01/course.md
       - type: reading
+        title: "The Configuration Is A Tree"
+        path: sections/section-040/module-01/course-01-the-configuration-is-a-tree.md
+      - type: reading
+        title: "Naming The Directory And Its Administrator"
+        path: sections/section-040/module-01/course-02-naming-the-directory.md
+      - type: reading
+        title: "Giving The Server Its Certificate"
+        path: sections/section-040/module-01/course-03-giving-the-server-its-certificate.md
+      - type: reading
+        title: "Opening Port 636 And Proving TLS"
+        path: sections/section-040/module-01/course-04-opening-port-636-and-proving-tls.md
+      - type: reading
         title: "Question"
         path: labs/lab-041/docs/question.md
       - type: lab
@@ -419,8 +557,20 @@ modules:
           - name: "slapd-config manual page (Ubuntu 24.04)"
             url: https://manpages.ubuntu.com/manpages/noble/man5/slapd-config.5.html
       - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-040/module-01/course-05-wrap-up.md
+      - type: reading
         title: "LDAP Directory Population & TLS Bind Verification"
         path: sections/section-040/module-02/course.md
+      - type: reading
+        title: "LDIF And The First Drawers"
+        path: sections/section-040/module-02/course-01-ldif-and-the-first-drawers.md
+      - type: reading
+        title: "The Group And The User"
+        path: sections/section-040/module-02/course-02-the-group-and-the-user.md
+      - type: reading
+        title: "Setting The Password And Proving The Bind"
+        path: sections/section-040/module-02/course-03-setting-the-password-and-proving-the-bind.md
       - type: reading
         title: "Question"
         path: labs/lab-042/docs/question.md
@@ -443,8 +593,20 @@ modules:
           - name: "OpenLDAP Administrator's Guide: A Quick-Start Guide"
             url: https://www.openldap.org/doc/admin26/quickstart.html
       - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-040/module-02/course-04-wrap-up.md
+      - type: reading
         title: "LDAP Client Integration with SSSD"
         path: sections/section-040/module-03/course.md
+      - type: reading
+        title: "Why SSSD"
+        path: sections/section-040/module-03/course-01-why-sssd.md
+      - type: reading
+        title: "Writing sssd.conf"
+        path: sections/section-040/module-03/course-02-writing-sssd-conf.md
+      - type: reading
+        title: "Wiring NSS And Checking In Order"
+        path: sections/section-040/module-03/course-03-wiring-nss-and-checking-in-order.md
       - type: reading
         title: "Question"
         path: labs/lab-043/docs/question.md
@@ -468,8 +630,44 @@ modules:
           - name: "Ubuntu Server: SSSD with LDAP"
             url: https://documentation.ubuntu.com/server/how-to/sssd/with-ldap/
       - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-040/module-03/course-04-wrap-up.md
+      - type: reading
+        title: "Home Directories For Directory Users"
+        path: sections/section-040/module-04/course.md
+      - type: reading
+        title: "The Missing Home"
+        path: sections/section-040/module-04/course-01-the-missing-home.md
+      - type: reading
+        title: "Creating Homes On First Login"
+        path: sections/section-040/module-04/course-02-creating-homes-on-first-login.md
+      - type: reading
+        title: "Question"
+        path: labs/lab-044/docs/question.md
+      - type: lab
+        title: "Home Directories For Directory Users Lab"
+        path: labs/lab-044
+        difficulty: intermediate
+        estimated_duration: 20m
+        topic: ldap-client
+        task_kind: build
+        tags: [sssd, nsswitch, getent, mkhomedir, skel]
+        learning_goals:
+          - Switch on home creation for logins with pam-auth-update
+          - Add a starter file to /etc/skel
+          - Prove that a brand new directory user gets a stocked home on first login
+        resources:
+          - name: "pam_mkhomedir manual page (Ubuntu 24.04)"
+            url: https://manpages.ubuntu.com/manpages/noble/man8/pam_mkhomedir.8.html
+          - name: "pam-auth-update manual page (Ubuntu 24.04)"
+            url: https://manpages.ubuntu.com/manpages/noble/man8/pam-auth-update.8.html
+      - type: reading
+        title: "Wrap-Up: Mission Debrief"
+        path: sections/section-040/module-04/course-03-wrap-up.md
+      - type: quiz
         title: "Section 040 Knowledge Check: Centralized Identity with LDAP"
-        path: sections/section-040/quiz.md
+        path: sections/section-040/quiz.yaml
+        pass_score: 70
       - type: reading
         title: "Question"
         path: labs/lab-040/docs/question.md
@@ -496,11 +694,12 @@ modules:
   - id: module-050
     title: "LFCS Users and Groups Domain Certification Quiz"
     description: >
-      A comprehensive, scenario-based final assessment covering all 10
+      A comprehensive, scenario-based final assessment covering all 14
       modules across the 4 sections of this domain, simulating actual
       Linux Foundation exam pressure.
 
     content:
-      - type: reading
+      - type: quiz
         title: "Final Domain Certification Quiz"
-        path: sections/final-domain-quiz.md
+        path: sections/final-domain-quiz.yaml
+        pass_score: 70

@@ -18,7 +18,7 @@ When you finish this section, you can do three things well:
 
 ## The Learning & Lab Path
 
-This section has three modules, taken in order. Each module ends with a graded lab on its own training ship, and the section closes with a capstone lab that combines all three.
+This section has four modules, taken in order. Each module ends with a graded lab on its own training ship, and the section closes with a capstone lab that combines the modules.
 
 ### 1. User & Group Account Management
 
@@ -50,7 +50,17 @@ This section has three modules, taken in order. Each module ends with a graded l
     ```
 * **Hands-on goal:** create an account with the system's real defaults, force a password change at the next login, set a hard account expiration date, lock an account under investigation, and remove an offboarded account with its home directory.
 
-### 4. Section Capstone Challenge
+### 4. Sudoers Drop-ins, Aliases & Group Rules
+
+* **Module reader:** **[Sudoers Drop-ins, Aliases & Group Rules](./module-04/course.md)**
+* **Practice lab:** **`labs/lab-014`**
+* **Lab run command:**
+    ```bash
+    astrona run --git ssh://git@github.com/astrona-io/ATS005.git -c labs/lab-014
+    ```
+* **Hands-on goal:** write a drop-in file in `/etc/sudoers.d/` with a command alias and a group rule with `NOPASSWD`, give a second user one command that still asks for a password, and prove the file with `visudo -c` and `sudo -l`.
+
+### 5. Section Capstone Challenge
 
 * **Capstone lab:** **`labs/lab-010` (Local Account & Group Lifecycle Capstone)**
 * **Lab run command:**
@@ -65,4 +75,4 @@ This section has three modules, taken in order. Each module ends with a graded l
 
 Test your knowledge and your reasoning before you take on the practical missions:
 
-* **[Take the Section 010 Knowledge Check Quiz](./quiz.md)**
+* **[Take the Section 010 Knowledge Check Quiz](./quiz.yaml)**

@@ -17,7 +17,7 @@ By the end of this section, you will have two core skills:
 
 ## The Learning & Lab Path
 
-This section has two focused modules. Each one ends with a hands-on lab on its own virtual machine, and the section closes with a capstone lab that combines them:
+This section has four focused modules. Each one ends with a hands-on lab on its own virtual machine, and the section closes with a capstone lab that combines them:
 
 ### 1. POSIX Access Control Lists
 *   **Module:** **[POSIX Access Control Lists](./module-01/course.md)**
@@ -37,7 +37,27 @@ This section has two focused modules. Each one ends with a hands-on lab on its o
     ```
 *   **Hands-on goal:** find the process limit a coworker set in a `.bashrc` line, set that number as a hard `nproc` limit through PAM, and cap a whole group to one login at a time with `maxlogins`.
 
-### 3. Section Capstone Challenge
+### 3. Resource Limits For Services And Users With systemd
+
+* **Module reader:** **[Resource Limits For Services And Users With systemd](./module-03/course.md)**
+* **Practice lab:** **`labs/lab-023`**
+* **Lab run command:**
+    ```bash
+    astrona run --git ssh://git@github.com/astrona-io/ATS005.git -c labs/lab-023
+    ```
+* **Hands-on goal:** raise the open-file limit of a running service through a `systemd` drop-in, prove it in `/proc/<pid>/limits`, and cap one user slice with `TasksMax` saved in a drop-in.
+
+### 4. ACLs On Whole Trees: Recursion, Backup And Restore
+
+* **Module reader:** **[ACLs On Whole Trees: Recursion, Backup And Restore](./module-04/course.md)**
+* **Practice lab:** **`labs/lab-024`**
+* **Lab run command:**
+    ```bash
+    astrona run --git ssh://git@github.com/astrona-io/ATS005.git -c labs/lab-024
+    ```
+* **Hands-on goal:** save the ACLs of a tree with `getfacl -R -p`, restore them with `setfacl --restore` after a cleanup accident, and remove one user from the whole tree.
+
+### 5. Section Capstone Challenge
 *   **Capstone:** **`labs/lab-020` (Access Control & Resource Limits)**
 *   **Lab run command:**
     ```bash
@@ -51,4 +71,4 @@ This section has two focused modules. Each one ends with a hands-on lab on its o
 
 Test your knowledge and your troubleshooting before you start the graded missions:
 
-*   **[Take the Section 020 Knowledge Check Quiz](./quiz.md)**
+*   **[Take the Section 020 Knowledge Check Quiz](./quiz.yaml)**
